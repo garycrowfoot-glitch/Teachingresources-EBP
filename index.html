@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History of Evidence-Based Practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            colour: #2c3e50;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            colour: #5a6c7d;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline {
+            position: relative;
+            margin: 40px 0;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            width: 45%;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+        
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            text-align: right;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 55%;
+            text-align: left;
+        }
+        
+        .timeline-content {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border-left: 5px solid #667eea;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            border-left: none;
+            border-right: 5px solid #667eea;
+        }
+        
+        .year {
+            font-size: 1.8rem;
+            font-weight: bold;
+            colour: #667eea;
+            margin-bottom: 10px;
+        }
+        
+        .title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            colour: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .description {
+            colour: #5a6c7d;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+        
+        .impact {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            margin-top: 15px;
+        }
+        
+        .impact-title {
+            font-weight: bold;
+            colour: #667eea;
+            margin-bottom: 8px;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            top: 25px;
+            width: 20px;
+            height: 20px;
+            background: #667eea;
+            border: 4px solid white;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -55px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -55px;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e0e6ed;
+        }
+        
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            colour: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: centre;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.6s ease;
+        }
+        
+        .stat-card.visible {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-colour: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+        
+        .modal-content {
+            background-color: #ffffff;
+            background: #ffffff;
+            margin: 5% auto;
+            padding: 30px;
+            border-radius: 20px;
+            width: 80%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .close {
+            colour: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            line-height: 1;
+        }
+        
+        .close:hover {
+            colour: #667eea;
+        }
+        
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: calc(100% - 60px);
+                left: 60px !important;
+                text-align: left !important;
+            }
+            
+            .timeline-item .timeline-dot {
+                left: -45px !important;
+            }
+            
+            .timeline-content {
+                border-left: 5px solid #667eea !important;
+                border-right: none !important;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>The Evolution of Evidence-Based Practice</h1>
+            <p>From ancient observations to modern systematic reviews - discover how scientific rigour transformed medicine and healthcare</p>
+        </div>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" onclick="openModal('lind')">
+                    <div class="year">1747</div>
+                    <div class="title">James Lind's Scurvy Trial</div>
+                    <div class="description">
+                        Naval surgeon James Lind conducted what many consider the first controlled clinical trial, testing six different treatments for scurvy aboard HMS Salisbury.
+                    </div>
+                    <div class="impact">
+                        <div class="impact-title">Impact:</div>
+                        Established the foundation for controlled trials and demonstrated the power of comparative testing in medicine.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" onclick="openModal('semmelweis')">
+                    <div class="year">1840s</div>
+                    <div class="title">Ignaz Semmelweis & Handwashing</div>
+                    <div class="description">
+                        Hungarian physician Semmelweis observed dramatically different mortality rates between obstetric wards and introduced mandatory handwashing with chlorinated lime.
+                    </div>
+                    <div class="impact">
+                        <div class="impact-title">Impact:</div>
+                        Reduced mortality rates from 18% to less than 2%, though initially rejected by the medical establishment.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" onclick="openModal('snow')">
+                    <div class="year">1854</div>
+                    <div class="title">John Snow's Cholera Investigation</div>
+                    <div class="description">
+                        Dr Snow mapped cholera cases in London's Soho district, demonstrating the disease's link to contaminated water sources through systematic data collection and analysis.
+                    </div>
+                    <div class="impact">
+                        <div class="impact-title">Impact:</div>
+                        Founded modern epidemiology and showed how data visualisation could reveal disease patterns.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" onclick="openModal('nightingale')">
+                    <div class="year">1850s</div>
+                    <div class="title">Florence Nightingale's Data Revolution</div>
+                    <div class="description">
+                        Used statistical analysis and innovative data visualisations (polar area diagrams) to demonstrate that poor sanitation caused more deaths than battle wounds during the Crimean War.
+                    </div>
+                    <div class="impact">
+                        <div class="impact-title">Impact:</div>
+                        Reformed hospital sanitation practices and established the importance of data-driven healthcare policy.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" onclick="openModal('streptomycin')">
+                    <div class="year">1946</div>
+                    <div class="title">First Modern RCT</div>
+                    <div class="description">
+                        The British Medical Research Council conducted the first randomised controlled trial using proper randomisation, comparing streptomycin with bed rest for tuberculosis treatment.
+                    </div>
+                    <div class="impact">
+                        <div class="impact-title">Impact:</div>
+                        Established the gold standard methodology for clinical trials that remains the foundation of medical research today.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" onclick="openModal('cochrane')">
+                    <div class="year">1972</div>
+                    <div class="title">Archie Cochrane's Call to Action</div>
+                    <div class="description">
+                        Published "Effectiveness and Efficiency," critiquing the lack of systematic evaluation in healthcare and calling for rigorous assessment of all medical interventions.
+                    </div>
+                    <div class="impact">
+                        <div class="impact-title">Impact:</div>
+                        Inspired the creation of systematic reviews and meta-analyses, leading to the Cochrane Collaboration.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" onclick="openModal('ebm')">
+                    <div class="year">1990s</div>
+                    <div class="title">Evidence-Based Medicine Emerges</div>
+                    <div class="description">
+                        David Sackett and colleagues at McMaster University formally defined Evidence-Based Medicine, emphasising the integration of research evidence with clinical expertise and patient values.
+                    </div>
+                    <div class="impact">
+                        <div class="impact-title">Impact:</div>
+                        Transformed medical education and practice, spreading to nursing, psychology, and other healthcare disciplines.
+                    </div>
+                </div>
+            </div>
+            
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content" onclick="openModal('digital')">
+                    <div class="year">2000s-Present</div>
+                    <div class="title">Digital Revolution in EBP</div>
+                    <div class="description">
+                        Big data, artificial intelligence, and real-world evidence are reshaping how we generate and apply evidence, with personalised medicine and predictive analytics.
+                    </div>
+                    <div class="impact">
+                        <div class="impact-title">Impact:</div>
+                        Enabling precision medicine and real-time evidence generation from electronic health records and wearable devices.
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">275+</div>
+                <div class="stat-label">Years Since First RCT</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1M+</div>
+                <div class="stat-label">Published Clinical Trials</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">50+</div>
+                <div class="stat-label">Countries with EBP Programmes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">95%</div>
+                <div class="stat-label">Reduction in Surgical Mortality (1900s-2000s)</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for detailed information -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+    
+    <script>
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+        
+        // Observe timeline items and stat cards
+        document.querySelectorAll('.timeline-item, .stat-card').forEach(item => {
+            observer.observe(item);
+        });
+        
+        // Modal functionality
+        const modal = document.getElementById('modal');
+        const modalBody = document.getElementById('modal-body');
+        const closeBtn = document.querySelector('.close');
+        
+        const modalContent = {
+            lind: {
+                title: "James Lind's Revolutionary Scurvy Trial (1747)",
+                content: `
+                    <h3>The First Controlled Clinical Trial</h3>
+                    <p><strong>The Problem:</strong> Scurvy was devastating naval voyages, with mortality rates reaching 50% on long journeys.</p>
+                    
+                    <h4>The Experiment:</h4>
+                    <p>Aboard HMS Salisbury, Lind selected 12 sailors with similar symptoms and divided them into 6 pairs, giving each pair a different treatment:</p>
+                    <ul>
+                        <li>Cider</li>
+                        <li>Elixir of vitriol (dilute sulphuric acid)</li>
+                        <li>Vinegar</li>
+                        <li>Seawater</li>
+                        <li>Nutmeg and mustard seed</li>
+                        <li><strong>Citrus fruits (oranges and lemons)</strong></li>
+                    </ul>
+                    
+                    <h4>Results:</h4>
+                    <p>The sailors receiving citrus fruits recovered within 6 days, whilst others showed minimal improvement. This demonstrated the power of comparative testing.</p>
+                    
+                    <h4>Legacy:</h4>
+                    <p>Though it took the Royal Navy 42 years to implement citrus juice rations fleet-wide, this trial established principles still used in clinical research today: comparison groups, standardised conditions, and objective outcome measurement.</p>
+                `
+            },
+            semmelweis: {
+                title: "Semmelweis and the Handwashing Revolution (1840s)",
+                content: `
+                    <h3>The Data That Changed Everything</h3>
+                    <p><strong>The Observation:</strong> At Vienna General Hospital, the First Obstetric Clinic (staffed by doctors) had a mortality rate of 18%, whilst the Second Clinic (staffed by midwives) had only 2%.</p>
+                    
+                    <h4>The Investigation:</h4>
+                    <p>Semmelweis systematically ruled out possible causes:</p>
+                    <ul>
+                        <li>Overcrowding - both clinics were equally crowded</li>
+                        <li>Rough examination techniques - midwives were actually less gentle</li>
+                        <li>Religious factors - eliminated as a cause</li>
+                    </ul>
+                    
+                    <h4>The Breakthrough:</h4>
+                    <p>After his colleague Jakob Kolletschka died from symptoms similar to childbed fever following a scalpel wound during an autopsy, Semmelweis realised that doctors performing autopsies were carrying "cadaverous particles" to the maternity ward.</p>
+                    
+                    <h4>The Solution:</h4>
+                    <p>Mandatory handwashing with chlorinated lime between autopsy work and patient care reduced mortality to below 2%.</p>
+                    
+                    <h4>The Tragedy:</h4>
+                    <p>Despite clear evidence, the medical establishment rejected his findings. Semmelweis was ostracised and eventually suffered a mental breakdown, dying ironically from an infection similar to childbed fever.</p>
+                `
+            },
+            snow: {
+                title: "John Snow's Cholera Detective Work (1854)",
+                content: `
+                    <h3>The Father of Modern Epidemiology</h3>
+                    <p><strong>The Crisis:</strong> Cholera outbreak in London's Soho district killed 616 people in just 10 days.</p>
+                    
+                    <h4>The Method:</h4>
+                    <p>Snow used what we now call "shoe-leather epidemiology":</p>
+                    <ul>
+                        <li>Mapped every cholera case in the neighbourhood</li>
+                        <li>Interviewed residents about their water sources</li>
+                        <li>Analysed death rates by water company</li>
+                        <li>Identified patterns invisible to others</li>
+                    </ul>
+                    
+                    <h4>The Discovery:</h4>
+                    <p>The famous Broad Street pump was the epicentre. Snow found that people who drank from this well were 7 times more likely to die from cholera than those who used other water sources.</p>
+                    
+                    <h4>The Evidence:</h4>
+                    <ul>
+                        <li>70 workers at a nearby brewery (which had its own well) - 0 deaths</li>
+                        <li>Workhouse with 535 inmates (had their own well) - 5 deaths</li>
+                        <li>People living closest to Broad Street pump - highest death rates</li>
+                    </ul>
+                    
+                    <h4>Impact:</h4>
+                    <p>Though authorities were initially sceptical, Snow's work established the foundation for epidemiological investigation and demonstrated how systematic data collection could reveal disease causation.</p>
+                `
+            },
+            nightingale: {
+                title: "Florence Nightingale's Statistical Revolution (1850s)",
+                content: `
+                    <h3>More Than Just the Lady with the Lamp</h3>
+                    <p><strong>The Shocking Discovery:</strong> During the Crimean War, disease was killing 7 times more British soldiers than battle wounds.</p>
+                    
+                    <h4>Revolutionary Data Visualisation:</h4>
+                    <p>Nightingale created "polar area diagrams" (rose diagrams) showing monthly deaths from three causes:</p>
+                    <ul>
+                        <li>Blue (largest section): Preventable diseases</li>
+                        <li>Red: Battle wounds</li>
+                        <li>Black: Other causes</li>
+                    </ul>
+                    
+                    <h4>The Numbers:</h4>
+                    <p>Her data revealed that the death rate dropped from 42% to 2% after sanitary reforms were implemented in military hospitals.</p>
+                    
+                    <h4>Statistical Innovation:</h4>
+                    <ul>
+                        <li>First person to use pie charts for statistical data</li>
+                        <li>Developed new ways to visualise mortality statistics</li>
+                        <li>Used graphics to make complex data accessible to policymakers</li>
+                        <li>Became the first woman elected to the Royal Statistical Society</li>
+                    </ul>
+                    
+                    <h4>Lasting Impact:</h4>
+                    <p>Her work led to wholesale sanitary reform in British military hospitals and established the importance of using data visualisation to drive healthcare policy changes.</p>
+                `
+            },
+            streptomycin: {
+                title: "The Streptomycin Trial: Birth of Modern RCTs (1946)",
+                content: `
+                    <h3>Setting the Gold Standard</h3>
+                    <p><strong>The Challenge:</strong> Tuberculosis was killing 25,000 people annually in Britain. Streptomycin showed promise, but supply was limited.</p>
+                    
+                    <h4>Revolutionary Design Features:</h4>
+                    <ul>
+                        <li><strong>Randomisation:</strong> Used sealed envelopes to randomly assign patients</li>
+                        <li><strong>Control Group:</strong> Compared streptomycin + bed rest vs. bed rest alone</li>
+                        <li><strong>Standardised Protocols:</strong> Strict criteria for patient selection and treatment</li>
+                        <li><strong>Objective Outcomes:</strong> X-ray assessment by independent radiologists</li>
+                        <li><strong>Statistical Analysis:</strong> Pre-planned statistical methods</li>
+                    </ul>
+                    
+                    <h4>The Results:</h4>
+                    <p>After 6 months:</p>
+                    <ul>
+                        <li>Streptomycin group: 51% showed improvement</li>
+                        <li>Control group: 8% showed improvement</li>
+                        <li>This difference was statistically significant (p < 0.01)</li>
+                    </ul>
+                    
+                    <h4>Ethical Innovation:</h4>
+                    <p>The limited drug supply made randomisation ethically acceptable - not everyone could receive the treatment anyway, so random allocation was the fairest method.</p>
+                    
+                    <h4>Legacy:</h4>
+                    <p>This trial established the methodological template for all future clinical trials and proved that rigorous scientific methods could be applied to medical treatment evaluation.</p>
+                `
+            },
+            cochrane: {
+                title: "Archie Cochrane: The Evidence Revolutionary (1972)",
+                content: `
+                    <h3>"It is surely a great criticism of our profession..."</h3>
+                    <p><strong>The Manifesto:</strong> Cochrane's book "Effectiveness and Efficiency: Random Reflections on Health Services" challenged the medical establishment.</p>
+                    
+                    <h4>Key Arguments:</h4>
+                    <ul>
+                        <li>Most medical treatments lacked rigorous evaluation</li>
+                        <li>Healthcare resources were being wasted on ineffective treatments</li>
+                        <li>Doctors' clinical experience alone was insufficient evidence</li>
+                        <li>Systematic reviews of all relevant trials were needed</li>
+                    </ul>
+                    
+                    <h4>The Challenge:</h4>
+                    <p>Cochrane famously wrote: "It is surely a great criticism of our profession that we have not organised a critical summary, by speciality or subspecialty, adapted periodically, of all relevant randomised controlled trials."</p>
+                    
+                    <h4>Personal Experience:</h4>
+                    <p>As a prisoner of war, Cochrane experienced firsthand how medical interventions without evidence could be harmful. He later conducted studies showing some "standard" treatments were ineffective or dangerous.</p>
+                    
+                    <h4>The Vision:</h4>
+                    <p>Cochrane envisioned a system where:</p>
+                    <ul>
+                        <li>All medical knowledge would be systematically reviewed</li>
+                        <li>Evidence would be continuously updated</li>
+                        <li>Healthcare decisions would be based on best available evidence</li>
+                        <li>Effective treatments would be identified and promoted</li>
+                    </ul>
+                    
+                    <h4>Legacy:</h4>
+                    <p>The Cochrane Collaboration, established in 1993, now produces over 8,000 systematic reviews, making it the largest source of evidence-based medical information in the world.</p>
+                `
+            },
+            ebm: {
+                title: "Evidence-Based Medicine: The Formal Framework (1990s)",
+                content: `
+                    <h3>Defining a New Paradigm</h3>
+                    <p><strong>The Definition:</strong> "Evidence-based medicine is the conscientious, explicit, and judicious use of current best evidence in making decisions about the care of individual patients."</p>
+                    
+                    <h4>The Five Steps of EBM:</h4>
+                    <ol>
+                        <li><strong>Ask:</strong> Formulate a clear clinical question (PICO format)</li>
+                        <li><strong>Acquire:</strong> Search for the best available evidence</li>
+                        <li><strong>Appraise:</strong> Critically evaluate the evidence</li>
+                        <li><strong>Apply:</strong> Integrate evidence with clinical expertise and patient values</li>
+                        <li><strong>Assess:</strong> Evaluate the outcome and improve the process</li>
+                    </ol>
+                    
+                    <h4>Hierarchy of Evidence:</h4>
+                    <ul>
+                        <li><strong>Level 1:</strong> Systematic reviews and meta-analyses</li>
+                        <li><strong>Level 2:</strong> Randomised controlled trials</li>
+                        <li><strong>Level 3:</strong> Cohort studies</li>
+                        <li><strong>Level 4:</strong> Case-control studies</li>
+                        <li><strong>Level 5:</strong> Case series and expert opinion</li>
+                    </ul>
+                    
+                    <h4>Three Pillars of EBM:</h4>
+                    <ul>
+                        <li><strong>Best Research Evidence:</strong> Clinically relevant research</li>
+                        <li><strong>Clinical Expertise:</strong> Clinician's accumulated experience and skills</li>
+                        <li><strong>Patient Values:</strong> Patient's preferences, concerns, and expectations</li>
+                    </ul>
+                    
+                    <h4>Global Impact:</h4>
+                    <p>EBM spread rapidly worldwide, influencing:</p>
+                    <ul>
+                        <li>Medical education curricula</li>
+                        <li>Clinical practice guidelines</li>
+                        <li>Healthcare policy</li>
+                        <li>Other disciplines (nursing, psychology, education)</li>
+                    </ul>
+                `
+            },
+            digital: {
+                title: "The Digital Revolution in Evidence-Based Practice (2000s-Present)",
+                content: `
+                    <h3>Big Data Meets Evidence-Based Practice</h3>
+                    
+                    <h4>Real-World Evidence (RWE):</h4>
+                    <ul>
+                        <li>Electronic health records analysing millions of patients</li>
+                        <li>Insurance claims databases tracking long-term outcomes</li>
+                        <li>Patient registries providing real-world effectiveness data</li>
+                        <li>Wearable devices collecting continuous health data</li>
+                    </ul>
+                    
+                    <h4>Artificial Intelligence Applications:</h4>
+                    <ul>
+                        <li><strong>Systematic Reviews:</strong> AI-assisted screening of thousands of papers</li>
+                        <li><strong>Clinical Decision Support:</strong> Real-time evidence at the point of care</li>
+                        <li><strong>Predictive Analytics:</strong> Identifying patients at risk before symptoms appear</li>
+                        <li><strong>Personalised Medicine:</strong> Tailoring treatments based on genetic and clinical data</li>
+                    </ul>
+                    
+                    <h4>Living Guidelines:</h4>
+                    <p>Instead of static recommendations updated every few years, we now have "living guidelines" that are continuously updated as new evidence emerges.</p>
+                    
+                    <h4>Rapid Evidence Response:</h4>
+                    <p>During COVID-19, the global research community demonstrated unprecedented collaboration:</p>
+                    <ul>
+                        <li>Clinical trials launched within weeks</li>
+                        <li>Real-time data sharing across countries</li>
+                        <li>Rapid systematic reviews and meta-analyses</li>
+                        <li>Living guidelines updated in real-time</li>
+                    </ul>
+                    
+                    <h4>Challenges and Opportunities:</h4>
+                    <ul>
+                        <li><strong>Data Quality:</strong> Ensuring accuracy in large datasets</li>
+                        <li><strong>Health Equity:</strong> Addressing bias in algorithms and data</li>
+                        <li><strong>Implementation:</strong> Translating digital insights into better care</li>
+                        <li><strong>Privacy:</strong> Balancing evidence generation with patient privacy</li>
+                    </ul>
+                    
+                    <h4>The Future:</h4>
+                    <p>Emerging technologies promise even more revolutionary changes:</p>
+                    <ul>
+                        <li>Digital twins of patients for personalised treatment simulation</li>
+                        <li>Blockchain for secure, verifiable research data sharing</li>
+                        <li>Quantum computing for complex genomic and drug interaction analysis</li>
+                        <li>Natural language processing for automated evidence synthesis</li>
+                    </ul>
+                `
+            }
+        };
+        
+        function openModal(contentKey) {
+            const content = modalContent[contentKey];
+            modalBody.innerHTML = `<h2>${content.title}</h2>${content.content}`;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        
+        closeBtn.onclick = function() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+        
+        // Add some interactive hover effects
+        document.querySelectorAll('.timeline-content').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.borderLeft = this.style.borderRight ? 'none' : '5px solid #764ba2';
+                this.style.borderRight = this.style.borderRight ? '5px solid #764ba2' : 'none';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.borderLeft = this.style.borderRight ? 'none' : '5px solid #667eea';
+                this.style.borderRight = this.style.borderRight ? '5px solid #667eea' : 'none';
+            });
+        });
+        
+        // Animate stats on scroll
+        let statsAnimated = false;
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !statsAnimated) {
+                    animateStats();
+                    statsAnimated = true;
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        if (document.querySelector('.stats')) {
+            statsObserver.observe(document.querySelector('.stats'));
+        }
+        
+        function animateStats() {
+            const statNumbers = document.querySelectorAll('.stat-number');
+            const targets = ['275+', '1M+', '50+', '95%'];
+            
+            statNumbers.forEach((stat, index) => {
+                let current = 0;
+                const target = parseInt(targets[index]);
+                const increment = target / 50;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        stat.textContent = targets[index];
+                        clearInterval(timer);
+                    } else {
+                        stat.textContent = Math.floor(current) + (targets[index].includes('+') ? '+' : targets[index].includes('%') ? '%' : '');
+                    }
+                }, 50);
+            });
+        }
+    </script>
+</body>
+</html>
